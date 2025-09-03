@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Currency & Coins Counter</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        #output { margin-top: 20px; font-weight: bold; }
+        input { padding: 5px; width: 150px; }
+        button { padding: 5px 10px; margin-left: 10px; }
+    </style>
+</head>
+<body>
+    <h2>Currency & Coins Counter</h2>
+
+    <label for="amount">Enter amount:</label>
+    <input type="text" id="amount" placeholder="e.g. 1234.86">
+    <button id="calculateBtn">Calculate</button>
+
+    <div id="output"></div>
+
+    <script>
+        function countCurrency(amount) {
+            // Convert to number with 2 decimal places
+            amount = parseFloat(amount.toFixed(2));
+
+            // Notes in rupees
+            let notes = [2000, 500, 200, 100, 50, 20, 10, 5, 1];
+            let noteCounter = Array(notes.length).fill(0);
+
+            // Coins in rupees
+            let coins = [0.5, 0.25, 0.1, 0.05, 0.01];
+            let coinCounter = Array(coins.length).fill(0);
+
+            // Count notes
+            for (let i = 0; i < notes.length; i++) {
+                if (amount >= notes[i]) {
+                    noteCounter[i] = Math.floor(amount / notes[i]);
+                    amount = parseFloat((amount - noteCounter[i] * notes[i]).toFixed(2));
+                }
+            }
+
+            // Count coins
+            for (let i = 0; i < coins.length; i++) {
+                if (amount >= coins[i]) {
+                    coinCounter[i] = Math.floor(amount / coins[i]);
+                    amount = parseFloat((amount - coinCounter[i] * coins[i]).toFixed(2));
+                }
+            }
+
+            // Prepare output string
+            let outputStr = "<b>Notes:</b><br>";
+            for (let i = 0; i < notes.length; i++) {
+                if (noteCounter[i] != 0) {
+                    outputStr += notes[i] + " : " + noteCounter[i] + "<br>";
+                }
+            }
+
+            outputStr += "<b>Coins:</b><br>";
+            for (let i = 0; i < coins.length; i++) {
+                if (coinCounter[i] != 0) {
+                    outputStr += coins[i] + " : " + coinCounter[i] + "<br>";
+                }
+            }
+
+            if (outputStr === "<b>Notes:</b><br><b>Coins:</b><br>") {
+                outputStr = "No notes or coins needed.";
+            }
+
+            document.getElementById("output").innerHTML = outputStr;
+        }
+
+        // Button click event
+        document.getElementById("calculateBtn").addEventListener("click", function() {
+            let amountInput = document.getElementById("amount").value.trim();
+            let amount = parseFloat(amountInput);
+
+            if (!isNaN(amount) && amount > 0) {
+                countCurrency(amount);
+            } else {
+                document.getElementById("output").innerHTML = "Please enter a valid positive amount.";
+            }
+        });
+    </script>
+</body>
+</html>
